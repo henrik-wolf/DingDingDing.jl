@@ -2,7 +2,7 @@
 function ding_expr(ex; min_duration::Real = options[].ding.minimum_duration)
     esc(quote
         ΔT = @elapsed result = $(ex)
-        if ΔT > $(min_duration) # in seconds
+        if ΔT >= $(min_duration) # in seconds
             DingDingDing.play(DingDingDing.rand_sound_file(DingDingDing.ding_files))
         end
         result
