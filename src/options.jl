@@ -8,6 +8,7 @@ end
     minimum_duration::Float64 = 10.0
     "How often is the evaluation completion checked for."
     refresh_rate::Float64 = 0.1
+    fade_in_duration::Float64 = 5.0
 end
 
 @option struct GeneralDingOptions

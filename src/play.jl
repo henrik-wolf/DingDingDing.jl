@@ -1,11 +1,8 @@
-function play(file::AbstractString; loop = false)
+function play(file::AbstractString; loop = false, fade_in=0.0)
     @assert isfile(file)
-    args = ["-nodisp", "-v", "0", "-autoexit"]
+    args = ["-nodisp", "-v", "0", "-autoexit", "-af", "afade=type=in:start_time=0:duration=$(fade_in)s"]
     if loop
         append!(args, ["-loop", "9999"])
-        append!(args, ["-af", "afade=type=in:start_time=0:duration=5s"])
-    else
-        append!(args, ["-af", "afade=type=in:start_time=0:duration=0.0s"])
     end
     @debug "Running play command $(Cmd(vcat(exe, args, file)))"
 

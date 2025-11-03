@@ -5,6 +5,7 @@ is finished.
 function elevator_expr(
     ex;
     min_duration::Real = options[].elevator.minimum_duration,
+    fade_in_duration::Real = options[].elevator.fade_in_duration,
     _module = @__MODULE__
 )
     esc(quote
@@ -13,7 +14,7 @@ function elevator_expr(
         @async begin
             sleep($(min_duration))
             if !_evaluated[]
-                p = DingDingDing.play(DingDingDing.rand_sound_file(DingDingDing.elevator_files); loop = true)
+                p = DingDingDing.play(DingDingDing.rand_sound_file(DingDingDing.elevator_files); loop = true, fade_in=$(fade_in_duration))
             else
                 return
             end
@@ -33,5 +34,10 @@ end
 
 "Plays an elevator music along the given expression"
 macro elevator(ex, macro_call = true)
-    elevator_expr(ex; min_duration = macro_call ? 0 : options[].elevator.minimum_duration, _module = __module__)
+    elevator_expr(
+        ex;
+        min_duration = macro_call ? 0 : options[].elevator.minimum_duration,
+        fade_in_duration = options[].elevator.fade_in_duration,
+        _module = __module__,
+    )
 end
