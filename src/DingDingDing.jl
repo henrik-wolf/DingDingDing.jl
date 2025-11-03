@@ -8,6 +8,8 @@ using FFplay_jll: ffplay
 
 include("data_sources.jl")
 
+const DEFAULT_REPL_PROMPT = Ref{Any}()
+
 function __init__()
     orig_key = get(ENV, "DATADEPS_ALWAYS_ACCEPT", nothing)
     ENV["DATADEPS_ALWAYS_ACCEPT"] = true
@@ -28,6 +30,8 @@ function __init__()
     end
     # Restore original state (false by default)
     ENV["DATADEPS_ALWAYS_ACCEPT"] = @something orig_key false
+
+    DEFAULT_REPL_PROMPT[] = first(Base.active_repl.interface.modes).prompt
 end
 
 export @ding, @elevator, @ohno, ding_repl, elevator_repl, ohno_repl, full_repl

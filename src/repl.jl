@@ -12,12 +12,14 @@ ohno_repl(activate::Bool = true) = add_to_repl(add_ohno, activate)
 add_ohno(ex) = :(@ohno $ex)
 
 "Toggle all the repl hooks at the same time."
-function full_repl(activate::Bool = true, emoji_prompt::Bool = true)
+function full_repl(activate::Bool = true, emoji_prompt::Bool = activate)
   ding_repl(activate)
   elevator_repl(activate)
   ohno_repl(activate)
   if emoji_prompt
-      first(Base.active_repl.interface.modes).prompt = "julia📢>"
+      first(Base.active_repl.interface.modes).prompt = "julia📢> "
+  else
+      first(Base.active_repl.interface.modes).prompt = DEFAULT_REPL_PROMPT[]
   end
   return
 end
